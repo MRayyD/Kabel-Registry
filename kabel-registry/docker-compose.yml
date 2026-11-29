@@ -1,0 +1,25 @@
+# Catatan: image PostGIS dipilih supaya migrasi ke geometri nanti mulus; ekstensinya belum dipakai.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: kabel
+      POSTGRES_PASSWORD: kabel
+      POSTGRES_DB: kabel
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kabel"]
+      interval: 5s
+      retries: 10
+  api:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    env_file: .env
+    environment:
+      KR_DATABASE_URL: postgresql+psycopg://kabel:kabel@db:5432/kabel
+    ports: ["8000:8000"]
+    volumes: [photos:/data/storage]
+volumes:
+  dbdata:
+  photos:
