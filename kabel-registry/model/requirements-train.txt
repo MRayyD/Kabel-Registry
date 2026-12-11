@@ -1,0 +1,3 @@
+# Hanya untuk melatih ulang (python model/train.py)
+-r requirements.txt
+scikit-learn>=1.4

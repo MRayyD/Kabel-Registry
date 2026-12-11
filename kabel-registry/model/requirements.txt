@@ -1,0 +1,5 @@
+# Dipakai saat model dijalankan (layanan model, data contoh, tes model)
+numpy>=1.26
+Pillow>=10.1
+rapidocr-onnxruntime==1.2.3  # OCR PP-OCRv3 (ONNX), model sudah ikut di paket, tidak mengunduh apa pun
+cv2

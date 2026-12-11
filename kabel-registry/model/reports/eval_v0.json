@@ -1,0 +1,471 @@
+{
+  "model_version": "kr-cv-0.1",
+  "test_photos": 240,
+  "test_seeds": "5000-5239",
+  "summary": {
+    "day": {
+      "photos": 120,
+      "pole_found": 0.925,
+      "fat": {
+        "tp": 193,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.99,
+        "recall": 0.995,
+        "f1": 0.992
+      },
+      "bundle": {
+        "mae": 0.433,
+        "exact": 0.617,
+        "within1": 0.95,
+        "bias": -0.217,
+        "baseline_mae_const3": 1.375
+      },
+      "label": {
+        "n": 159,
+        "found": 0.994,
+        "exact": 0.981,
+        "cer": 0.013,
+        "owner_correct": 0.969,
+        "owner_wrong": 0.006,
+        "owner_none": 0.025,
+        "extra_reads": 0
+      },
+      "confidence": {
+        "pole": 0.87,
+        "fat": 0.99,
+        "bundle": 0.655,
+        "label": 0.843
+      },
+      "ms_per_photo": 318.4
+    },
+    "night": {
+      "photos": 120,
+      "pole_found": 0.975,
+      "fat": {
+        "tp": 153,
+        "fp": 9,
+        "fn": 24,
+        "precision": 0.944,
+        "recall": 0.864,
+        "f1": 0.902
+      },
+      "bundle": {
+        "mae": 0.892,
+        "exact": 0.483,
+        "within1": 0.775,
+        "bias": -0.658,
+        "baseline_mae_const3": 1.4
+      },
+      "label": {
+        "n": 174,
+        "found": 0.977,
+        "exact": 0.874,
+        "cer": 0.053,
+        "owner_correct": 0.908,
+        "owner_wrong": 0.011,
+        "owner_none": 0.08,
+        "extra_reads": 0
+      },
+      "confidence": {
+        "pole": 0.972,
+        "fat": 0.971,
+        "bundle": 0.556,
+        "label": 0.828
+      },
+      "ms_per_photo": 392.7
+    },
+    "all": {
+      "photos": 240,
+      "pole_found": 0.95,
+      "fat": {
+        "tp": 346,
+        "fp": 11,
+        "fn": 25,
+        "precision": 0.969,
+        "recall": 0.933,
+        "f1": 0.951
+      },
+      "bundle": {
+        "mae": 0.662,
+        "exact": 0.55,
+        "within1": 0.863,
+        "bias": -0.438,
+        "baseline_mae_const3": 1.387
+      },
+      "label": {
+        "n": 333,
+        "found": 0.985,
+        "exact": 0.925,
+        "cer": 0.034,
+        "owner_correct": 0.937,
+        "owner_wrong": 0.009,
+        "owner_none": 0.054,
+        "extra_reads": 0
+      },
+      "confidence": {
+        "pole": 0.913,
+        "fat": 0.981,
+        "bundle": 0.607,
+        "label": 0.835
+      },
+      "ms_per_photo": 355.5
+    }
+  },
+  "examples": {
+    "day": {
+      "seed": 5004,
+      "bundle_gt": 3,
+      "bundle_pred": 3,
+      "labels_gt": [
+        "BRV FO 12",
+        "CHR NET"
+      ],
+      "labels_read": [
+        "BRVFO12",
+        "CHR NET"
+      ]
+    },
+    "night": {
+      "seed": 5001,
+      "bundle_gt": 5,
+      "bundle_pred": 5,
+      "labels_gt": [
+        "FO ALFA 24C",
+        "BRAVO 48C",
+        "BRAVO 48C"
+      ],
+      "labels_read": [
+        "BRAVO48C",
+        "BRAVO48C",
+        "FOALFA24C"
+      ]
+    }
+  },
+  "field_photos": [
+    {
+      "file": "lap-000.png",
+      "bundle_count": 14,
+      "detections": [
+        {
+          "kind": "pole",
+          "confidence": 0.8,
+          "x": 0.0302,
+          "y": 0.2408,
+          "w": 0.0365,
+          "h": 0.5466,
+          "ocr_text": null
+        },
+        {
+          "kind": "pole",
+          "confidence": 0.412,
+          "x": 0.0031,
+          "y": 0.1804,
+          "w": 0.0125,
+          "h": 0.2203,
+          "ocr_text": null
+        },
+        {
+          "kind": "label",
+          "confidence": 0.785,
+          "x": 0.6833,
+          "y": 0.6866,
+          "w": 0.2406,
+          "h": 0.0357,
+          "ocr_text": "TOKO"
+        },
+        {
+          "kind": "label",
+          "confidence": 0.692,
+          "x": 0.5177,
+          "y": 0.7241,
+          "w": 0.0615,
+          "h": 0.0164,
+          "ocr_text": "NYE"
+        },
+        {
+          "kind": "label",
+          "confidence": 0.886,
+          "x": 0.0,
+          "y": 0.9291,
+          "w": 0.2031,
+          "h": 0.0269,
+          "ocr_text": "KOAAFROZEN"
+        },
+        {
+          "kind": "fat",
+          "confidence": 0.753,
+          "x": 0.5646,
+          "y": 0.4733,
+          "w": 0.0729,
+          "h": 0.0393,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.3199,
+          "w": 0.0083,
+          "h": 0.0182,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.3404,
+          "w": 0.0083,
+          "h": 0.0059,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.3468,
+          "w": 0.0083,
+          "h": 0.007,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.355,
+          "w": 0.0083,
+          "h": 0.024,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.4323,
+          "w": 0.0083,
+          "h": 0.0146,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.4482,
+          "w": 0.0083,
+          "h": 0.0123,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.461,
+          "w": 0.0083,
+          "h": 0.0621,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.5366,
+          "w": 0.0083,
+          "h": 0.0152,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.5536,
+          "w": 0.0083,
+          "h": 0.0076,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.6579,
+          "w": 0.0083,
+          "h": 0.0076,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.7446,
+          "w": 0.0083,
+          "h": 0.0053,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.7803,
+          "w": 0.0083,
+          "h": 0.0059,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.8084,
+          "w": 0.0083,
+          "h": 0.0053,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.408,
+          "x": 0.1062,
+          "y": 0.9941,
+          "w": 0.0083,
+          "h": 0.0059,
+          "ocr_text": null
+        }
+      ],
+      "ms": {
+        "tiang": 147.5,
+        "label": 595.0,
+        "fat": 394.4,
+        "bundel": 2.8,
+        "total": 1139.7
+      }
+    },
+    {
+      "file": "lap-001.png",
+      "bundle_count": 7,
+      "detections": [
+        {
+          "kind": "pole",
+          "confidence": 0.72,
+          "x": 0.0385,
+          "y": 0.2259,
+          "w": 0.0094,
+          "h": 0.6574,
+          "ocr_text": null
+        },
+        {
+          "kind": "label",
+          "confidence": 0.575,
+          "x": 0.1854,
+          "y": 0.6037,
+          "w": 0.0833,
+          "h": 0.0815,
+          "ocr_text": "GEDT"
+        },
+        {
+          "kind": "label",
+          "confidence": 0.634,
+          "x": 0.2833,
+          "y": 0.6241,
+          "w": 0.0552,
+          "h": 0.0759,
+          "ocr_text": "PPEK"
+        },
+        {
+          "kind": "label",
+          "confidence": 0.845,
+          "x": 0.3365,
+          "y": 0.6611,
+          "w": 0.1333,
+          "h": 0.137,
+          "ocr_text": "PENYET&COBEK"
+        },
+        {
+          "kind": "label",
+          "confidence": 0.697,
+          "x": 0.3844,
+          "y": 0.6574,
+          "w": 0.0552,
+          "h": 0.0704,
+          "ocr_text": "AYAM"
+        },
+        {
+          "kind": "label",
+          "confidence": 0.769,
+          "x": 0.3229,
+          "y": 0.7056,
+          "w": 0.1479,
+          "h": 0.15,
+          "ocr_text": "PAKKUMIS"
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.517,
+          "x": 0.0854,
+          "y": 0.0241,
+          "w": 0.024,
+          "h": 0.0519,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.517,
+          "x": 0.0854,
+          "y": 0.2037,
+          "w": 0.024,
+          "h": 0.0389,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.517,
+          "x": 0.0854,
+          "y": 0.3037,
+          "w": 0.024,
+          "h": 0.1833,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.517,
+          "x": 0.0854,
+          "y": 0.4704,
+          "w": 0.024,
+          "h": 0.0667,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.517,
+          "x": 0.0854,
+          "y": 0.5315,
+          "w": 0.024,
+          "h": 0.0537,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.517,
+          "x": 0.0854,
+          "y": 0.5759,
+          "w": 0.024,
+          "h": 0.0519,
+          "ocr_text": null
+        },
+        {
+          "kind": "bundle",
+          "confidence": 0.517,
+          "x": 0.0854,
+          "y": 0.6759,
+          "w": 0.024,
+          "h": 0.063,
+          "ocr_text": null
+        }
+      ],
+      "ms": {
+        "tiang": 30.4,
+        "label": 355.5,
+        "fat": 104.6,
+        "bundel": 0.9,
+        "total": 491.4
+      }
+    }
+  ],
+  "seconds": 104.1
+}
