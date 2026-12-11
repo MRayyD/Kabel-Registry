@@ -293,6 +293,14 @@ async def upload_capture(
     return cap
 
 
+@router.get("/poles/{pole_id}/captures", response_model=list[CaptureOut])
+def list_captures(pole_id: int, db: Session = Depends(get_db), user: User = Depends(require_roles(Role.SERVICE, *READERS))):
+    """Galeri foto satu tiang, untuk dashboard dan layanan model."""
+    if db.get(Pole, pole_id) is None:
+        raise HTTPException(404, "Tiang tidak ditemukan.")
+    return list(db.scalars(select(Capture).where(Capture.pole_id == pole_id).order_by(Capture.id)))
+
+
 @router.get("/captures/{capture_id}", response_model=CaptureOut)
 def get_capture(capture_id: int, db: Session = Depends(get_db), user: User = Depends(current_user)):
     cap = db.get(Capture, capture_id)

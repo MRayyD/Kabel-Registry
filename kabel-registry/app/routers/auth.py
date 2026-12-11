@@ -28,6 +28,11 @@ def me(user: User = Depends(current_user)):
     return user
 
 
+@router.get("/users", response_model=list[UserOut])
+def list_users(db: Session = Depends(get_db), admin: User = Depends(require_roles())):
+    return list(db.scalars(select(User).order_by(User.id)))
+
+
 @router.post("/users", response_model=UserOut, status_code=201)
 def create_user(body: UserCreate, db: Session = Depends(get_db), admin: User = Depends(require_roles())):
     email = body.email.strip().lower()

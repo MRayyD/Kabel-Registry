@@ -1,8 +1,10 @@
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, RedirectResponse
 from sqlalchemy import select
 
 from . import models  # noqa: F401  (mendaftarkan tabel ke metadata)
@@ -55,8 +57,36 @@ if get_settings().cors_origins:
 
 for r in (auth.router, master.router, poles.router, workflow.router, reports.router):
     app.include_router(r)
+    # Alias di bawah /api untuk dashboard web: satu origin dengan halaman, jadi tidak perlu CORS.
+    app.include_router(r, prefix="/api", include_in_schema=False)
 
 
 @app.get("/health", tags=["meta"])
 def health():
     return {"status": "ok"}
+
+
+app.add_api_route("/api/health", health, include_in_schema=False)
+
+
+def mount_frontend(target: FastAPI, dist_dir: str) -> bool:
+    """Sajikan build dashboard di /app bila frontend/dist ada. Rute klien jatuh ke index.html."""
+    dist = Path(dist_dir).resolve()
+    index = dist / "index.html"
+    if not index.is_file():
+        return False
+
+    def spa(path: str = ""):
+        candidate = (dist / path).resolve()
+        if path and dist in candidate.parents and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(index)
+
+    target.add_api_route("/app", spa, include_in_schema=False)
+    target.add_api_route("/app/{path:path}", spa, include_in_schema=False)
+    target.add_api_route("/", lambda: RedirectResponse("/app/"), include_in_schema=False)
+    return True
+
+
+if mount_frontend(app, get_settings().frontend_dist):
+    log.info("Dashboard disajikan di /app")

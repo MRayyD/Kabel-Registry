@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -25,6 +26,9 @@ class Settings(BaseSettings):
     admin_password: str | None = None
 
     cors_origins: list[str] = []
+
+    # Hasil build dashboard (frontend/dist). Bila ada, disajikan di /app.
+    frontend_dist: str = str(Path(__file__).resolve().parent.parent / "frontend" / "dist")
 
 
 @lru_cache
