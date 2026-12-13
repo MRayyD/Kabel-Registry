@@ -12,7 +12,6 @@ deteksi sebagai bukti, dan pemilik bundel tetap dicocokkan oleh backend dengan a
 | `synth.py` | Pembuat foto sintetis berlabel kebenaran dasar (latih, uji, dan foto data contoh) |
 | `train.py` | Melatih detektor FAT dan mengkalibrasi penghitung bundel, hasil ke `weights/model_v0.json` |
 | `evaluate.py` | Menguji pada 240 foto sintetis baru (siang/malam dipisah) dan foto lapangan, hasil ke `reports/` |
-| `OCR_cobacoba.ipynb` | Catatan coba-coba awal |
 
 ## Cara kerja
 | Objek | Metode | Dilatih? |
@@ -32,6 +31,11 @@ python model/worker.py                       # layanan model, cek antrean tiap 5
 python model/worker.py --once                # proses antrean lalu berhenti
 python model/evaluate.py                     # uji ulang, angka ke reports/eval_v0.json
 pip install -r model/requirements-train.txt && python model/train.py   # latih ulang (2-4 menit)
+```
+NOTE: Jika versi python diatas 3.12, lakukan command berikut terlebih dahulu:
+```bash
+py py install 3.12                           # install yang versi 3.12
+py -3.12 -m venv .venv                       # buat environment yang baru untuk lingkungan full-stack dan model
 ```
 Di VS Code: Run and Debug, pilih **Backend + dashboard + layanan model**.
 
